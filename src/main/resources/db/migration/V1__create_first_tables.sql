@@ -71,3 +71,5 @@ create table locais (
     ON UPDATE CASCADE
     ON DELETE RESTRICT
 );
+
+CREATE INDEX idx_locais_empresa_filial ON locais (empresa_id, filial_id);
