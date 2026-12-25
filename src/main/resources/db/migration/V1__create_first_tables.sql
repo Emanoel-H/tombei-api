@@ -16,3 +16,31 @@ create table empresas (
     criado_em TIMESTAMPTZ NOT NULL DEFAULT now(),
     atualizado_em TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+create table filiais (
+    id UUID DEFAULT gen_random_uuid(),
+    empresa_id UUID NOT NULL,
+    nome VARCHAR(100) NOT NULL,
+    codigo VARCHAR(100) NOT NULL,
+    identificacao VARCHAR(14) UNIQUE NOT NULL,
+    inscricao_estadual VARCHAR(100) NOT NULL,
+    logradouro VARCHAR(100) NOT NULL,
+    bairro VARCHAR(100) NOT NULL,
+    cep VARCHAR(10) NOT NULL,
+    numero VARCHAR(10) DEFAULT 'S/N' NOT NULL,
+    complemento VARCHAR(20) DEFAULT 'Loja' NOT NULL,
+    referencia TEXT,
+    cidade VARCHAR(100) NOT NULL,
+    codigo_ibge INT NOT NULL,
+    estado CHAR(2),
+    matriz BOOLEAN NOT NULL,
+    ativo BOOLEAN NOT NULL DEFAULT TRUE,
+    criado_em TIMESTAMPTZ NOT NULL DEFAULT now(),
+    atualizado_em TIMESTAMPTZ NOT NULL DEFAULT now(),
+    
+    PRIMARY KEY (id, empresa_id),    
+
+    CONSTRAINT fk_filiais_empresas FOREIGN KEY (empresa_id)
+    REFERENCES empresas(id)
+    ON DELETE RESTRICT
+);
