@@ -73,3 +73,5 @@ create table locais (
 );
 
 CREATE INDEX idx_locais_empresa_filial ON locais (empresa_id, filial_id);
+
+CREATE INDEX idx_locais_local_pai ON locais (empresa_id, filial_id, local_pai_id);
